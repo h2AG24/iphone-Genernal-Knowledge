@@ -384,7 +384,7 @@
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[11px] font-semibold tracking-[0.18em] uppercase text-[#2997FF]">
           <span class="w-1.5 h-1.5 rounded-full bg-[#30D158] animate-pulse"></span>
-          XTRASURE ACADEMY &bull; 8 INTERACTIVE LABS
+          XTRASURE ACADEMY &bull; 12+ INTERACTIVE LABS
         </div>
 
         <h1 class="titanium-text text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08]">
@@ -1480,8 +1480,16 @@
         <span class="font-bold text-sm">XtraSure Presentation</span>
         <span id="presTag" class="text-xs font-semibold text-[#2997FF]">COVER</span>
       </div>
-      <div class="flex items-center gap-2.5 sm:gap-4">
-        <span class="hidden md:inline text-xs text-[var(--text-secondary)]">&larr; / &rarr; Keys &bull; G Grid &bull; Esc Exit</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Presenter Timer -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-xs font-mono">
+          <button id="presTimerBtn" onclick="togglePresTimer()" class="flex items-center gap-1.5 hover:text-[#2997FF] transition" title="Start / Pause Timer">
+            <span id="presTimerIcon">⏱</span>
+            <span id="presTimerDisplay" class="font-bold">00:00</span>
+          </button>
+          <button onclick="resetPresTimer()" class="ml-1 text-[var(--text-secondary)] hover:text-[#30D158] transition" title="Reset Timer">↺</button>
+        </div>
+        <span class="hidden lg:inline text-xs text-[var(--text-secondary)]">&larr; / &rarr; Keys &bull; G Grid &bull; Esc Exit</span>
         <button id="presGridBtn" onclick="togglePresGrid()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] hover:border-[#2997FF] transition">▦ Grid</button>
         <button id="closePresBtn" class="px-4 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] hover:border-[#2997FF]">Exit &times;</button>
       </div>
@@ -1501,7 +1509,7 @@
     </div>
     <div class="flex items-center justify-between px-6 h-16 border-t border-[var(--border-hairline)] shrink-0">
       <button id="presPrev" class="px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border-hairline)] hover:border-[#2997FF] disabled:opacity-30">&larr; Prev</button>
-      <span id="presCounter" class="text-xs font-bold text-[#2997FF]">01 / 12</span>
+      <span id="presCounter" class="text-xs font-bold text-[#2997FF]">01 / 15</span>
       <button id="presNext" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#2997FF] text-white hover:bg-[#0071E3] disabled:opacity-30">Next &rarr;</button>
     </div>
   </div>
@@ -2144,11 +2152,11 @@
       { badge: 'CHAPTER 03 • SOC', title: 'System on a Chip (SoC)', points: ['CPU: ဖုန်းတစ်လုံးလုံး၏ အထွေထွေ Performance ကို လုပ်ဆောင်သည်။', 'GPU: ဂိမ်းနှင့် ဗီဒီယို ရုပ်ထွက်ချောမွေ့စေသည် (iOS တွင် Apple Custom GPU သုံးသည်)။', 'NPU: AI လုပ်ငန်းများ၊ ISP: ကင်မရာပုံရိပ်ပြုပြင်မှု၊ Modem: 5G/Wi-Fi/Bluetooth/AirDrop ချိတ်ဆက်မှု။'] },
       { badge: 'CHAPTER 04 • CPU & SILICON', title: 'CPU Cores & Apple Silicon', points: ['CPU Core များ: Single-Core (1), Dual-Core (2), Quad-Core (4), Hexa-Core (6), Octa-Core (8)။', 'Apple Silicon (ARM): A-Series (iPhone/iPad), M-Series (Mac/iPad Pro), S-Series (Watch), H-Series (AirPods)။'] },
       { badge: 'CHAPTER 05 • MEMORY', title: 'RAM, ROM & Internal Storage', points: ['RAM (Random Access Memory): ယာယီမှတ်ဉာဏ်ဖြစ်ပြီး Background App များ Multitasking မြန်ဆန်စေသည်။', 'ROM (Read Only Memory): စက်ရုံပါ System Firmware ဖြစ်၍ အလွယ်တကူ ဖျက်၍မရပါ။', 'Internal Storage: ROM ပြီးနောက် ကျန်ရှိသော 64GB, 128GB, 256GB, 512GB သိုလှောင်ရာနေရာလွတ်။'] },
-      { badge: 'CHAPTER 06 • DISPLAY', title: 'Display Tech, Resolution & 120Hz', points: ['LCD (Backlight) vs LED/OLED (True Black, ဘက်ထရီသက်သာ) vs Apple Retina Display (PPI မြင့်မား)။', 'Resolution: HD 720p, FHD 1080p, 2K 1440p, 4K 2160p, 5K, 8K 4320p။', 'Refresh Rate: 60Hz Standard vs 120Hz High Refresh Rate vs Adaptive 1Hz–120Hz ProMotion (LTPO)။'] },
+      { badge: 'CHAPTER 06 • DISPLAY', title: 'Display Tech, Resolution & 120Hz', points: ['LCD (Backlight) vs LED/OLED (True Black, ဘက်ထရီသက်သာ) vs Apple Retina Display (PPI မြင့်မား)။', 'Resolution: HD 720p, FHD 1080p, 2K 1440p, 4K 2160p, 5K, 8K 4320p။', 'Refresh Rate: 60Hz Standard vs 90Hz Smooth vs 120Hz ProMotion (LTPO 1Hz–120Hz)။'] },
       { badge: 'CHAPTER 07 • POWER', title: 'Battery, Charging & IP Rating', points: ['Li-ion (Liquid Electrolyte, iPhone များတွင်သုံး) vs Li-po (Gel-like Polymer, ပါးလွှာပြီး အပူခံနိုင်)။', 'Fast Charging (USB-C PD 20W–120W), Wireless (Qi2 / MagSafe), Battery Health 80% Limit။', 'IP67 (1m/30min) vs IP68 (1.5m–6m/30min) — ရေချိုအတွက်သာ စမ်းသပ်ထား၍ ဆားငန်ရေနှင့် ရေနွေးငွေ့ ရှောင်ပါ။'] },
       { badge: 'CHAPTER 08 • CAMERA', title: 'Camera Lenses, OIS/EIS, PDAF & Zoom', points: ['Lens ၄ မျိုး: Main (Wide), Ultra-Wide, Telephoto, Macro။', 'OIS (Hardware Lens ရွေ့လျား — Photo & Video) vs EIS (Software Crop — Video Only, e.g. Action Mode)။', 'PDAF: လျင်မြန်တိကျသော Auto Focus | Optical Zoom (0.5x–5x Crisp) vs Digital Zoom (Crop/Blur)။'] },
       { badge: 'CHAPTER 09 • AUDIO', title: 'Speaker & Audio Technology', points: ['Mono Speaker (တစ်ပေါက်တည်း) vs Stereo Speaker (အပေါ်/အောက် နှစ်ဖက်လုံး L/R Channel)။', 'Dolby Atmos (3D Surround), Apple Spatial Audio (Dynamic Head Tracking), Lossless / Hi-Res Audio။'] },
-      { badge: 'CHAPTER 10 • NETWORK', title: 'Connectivity (eSIM, 5G & USB-C)', points: ['Physical SIM (ကတ်ပြားဖြုတ်/တပ်) vs eSIM (Motherboard Digital Chip, QR Code စကန်, ပျောက်လျှင်ခြေရာခံလွယ်)။', 'USB 3.0 (10Gbps) သည် USB 2.0 (480Mbps) ထက် ~20x ပိုမြန်ပြီး 5G, Wi-Fi 6E/7, Bluetooth 5.3/5.4 ပံ့ပိုးသည်။'] },
+      { badge: 'CHAPTER 10 • NETWORK', title: 'Connectivity (eSIM, 5G & USB-C)', points: ['Physical SIM (ကတ်ပြားဖြုတ်/တပ်) vs eSIM (Motherboard Digital Chip, QR Code စကန်, ပျောက်လျှင်ခြေရာခံလွယ်)။', 'USB 3.0 (10 Gbps) သည် USB 2.0 (480 Mbps) ထက် ဖိုင်ကူးအမြန်နှုန်း အဆ ၂၀ ခန့် ပိုမြန်သည်။', 'Modern Wireless: 5G (အမြန်နှုန်းမြင့် Latency နည်း), Wi-Fi 6E / 7, Bluetooth 5.3 / 5.4။'] },
       { badge: 'CHAPTER 11 • SECURITY', title: 'Biometrics & Security', points: ['Face ID (3D TrueDepth, 30,000+ IR Dots, အမှောင်ထဲအလုပ်လုပ်) vs 2D Face Unlock + Secure Enclave / Knox။', 'Fingerprint ၃ မျိုး: Optical (2D Light), Ultrasonic (3D Sound Waves — လက်စိုလျှင်ပင်ဖတ်), Capacitive Touch ID။'] }
     ];
 
@@ -2190,38 +2198,33 @@
     modalPrev.addEventListener('click', () => { if (curModalIdx > 0) renderModal(curModalIdx - 1); });
     modalNext.addEventListener('click', () => { if (curModalIdx < modalChapters.length - 1) renderModal(curModalIdx + 1); });
 
-    // Interactive 4-Question Mini Quiz with Grade Banner & Chapter Review Links
+    // Interactive 4-Question Mini Quiz (with Grade Banner & Review Links)
     const quizList = [
-      { q: '၁။ Lens ၏ ရုပ်ပိုင်းဆိုင်ရာ ဆွဲယူမှုဖြင့် ပုံရိပ်အရည်အသွေး မကျဆင်းဘဲ ချဲ့သော Zoom မှာ ဘာလဲ?', opts: ['Optical Zoom', 'Digital Zoom'], ans: 0, exp: 'Optical Zoom (0.5x–5x) သည် Lens ဖြင့် ဆွဲယူ၍ ပုံရိပ်မဝါးပါ။', link: '#camera', linkLabel: 'Camera အခန်းပြန်ဖတ်ရန်' },
-      { q: '၂။ IP68 ရေစိုခံစံနှုန်းသည် ဆားငန်ရေ (ပင်လယ်ရေ) နှင့် ရေနွေးငွေ့ကို ခံနိုင်ရည်ရှိပါသလား?', opts: ['ခံနိုင်ရည်ရှိသည်', 'မခံနိုင်ပါ (ရေချိုအတွက်သာ)'], ans: 1, exp: 'Water-Resistant စံနှုန်းများသည် ရေချိုအတွက်သာ စမ်းသပ်ထားခြင်းဖြစ်သည်။', link: '#battery', linkLabel: 'IP68 အခန်းပြန်ဖတ်ရန်' },
-      { q: '၃။ Infrared အလင်းစက် ၃၀,၀၀၀ ကျော်ဖြင့် အမှောင်ထဲတွင်ပင် 3D ဖတ်ရှုနိုင်သော စနစ်မှာ ဘာလဲ?', opts: ['Face ID (3D TrueDepth)', '2D Selfie Face Unlock'], ans: 0, exp: 'Face ID သည် 3D TrueDepth Infrared စနစ်သုံး၍ ဓာတ်ပုံဖြင့် လှည့်စား၍ မရပါ။', link: '#security', linkLabel: 'Security အခန်းပြန်ဖတ်ရန်' },
-      { q: '၄။ Background ရှိ App များကို ထိန်းသိမ်းပေးပြီး Multitasking မြန်ဆန်စေသော ယာယီမှတ်ဉာဏ်မှာ ဘာလဲ?', opts: ['ROM', 'RAM'], ans: 1, exp: 'RAM သည် ယာယီမှတ်ဉာဏ်ဖြစ်ပြီး ROM သည် System Firmware ဖြစ်သည်။', link: '#memory', linkLabel: 'RAM/ROM အခန်းပြန်ဖတ်ရန်' }
+      { q: '၁။ Lens ၏ ရုပ်ပိုင်းဆိုင်ရာ ဆွဲယူမှုဖြင့် ပုံရိပ်အရည်အသွေး မကျဆင်းဘဲ ချဲ့သော Zoom မှာ ဘာလဲ?', opts: ['Optical Zoom', 'Digital Zoom'], ans: 0, exp: 'Optical Zoom (0.5x–5x) သည် Lens ဖြင့် ဆွဲယူ၍ ပုံရိပ်မဝါးပါ။', ref: '#camera', refLabel: 'Camera အခန်းပြန်ဖတ်ရန်' },
+      { q: '၂။ IP68 ရေစိုခံစံနှုန်းသည် ဆားငန်ရေ (ပင်လယ်ရေ) နှင့် ရေနွေးငွေ့ကို ခံနိုင်ရည်ရှိပါသလား?', opts: ['ခံနိုင်ရည်ရှိသည်', 'မခံနိုင်ပါ (ရေချိုအတွက်သာ)'], ans: 1, exp: 'Water-Resistant စံနှုန်းများသည် ရေချိုအတွက်သာ စမ်းသပ်ထားခြင်းဖြစ်သည်။', ref: '#battery', refLabel: 'Battery & IP အခန်းပြန်ဖတ်ရန်' },
+      { q: '၃။ Infrared အလင်းစက် ၃၀,၀၀၀ ကျော်ဖြင့် အမှောင်ထဲတွင်ပင် 3D ဖတ်ရှုနိုင်သော စနစ်မှာ ဘာလဲ?', opts: ['Face ID (3D TrueDepth)', '2D Selfie Face Unlock'], ans: 0, exp: 'Face ID သည် 3D TrueDepth Infrared စနစ်သုံး၍ ဓာတ်ပုံဖြင့် လှည့်စား၍ မရပါ။', ref: '#security', refLabel: 'Security အခန်းပြန်ဖတ်ရန်' },
+      { q: '၄။ Background ရှိ App များကို ထိန်းသိမ်းပေးပြီး Multitasking မြန်ဆန်စေသော ယာယီမှတ်ဉာဏ်မှာ ဘာလဲ?', opts: ['ROM', 'RAM'], ans: 1, exp: 'RAM သည် ယာယီမှတ်ဉာဏ်ဖြစ်ပြီး ROM သည် System Firmware ဖြစ်သည်။', ref: '#memory', refLabel: 'RAM & ROM အခန်းပြန်ဖတ်ရန်' }
     ];
     let pickedQuiz = {};
     function renderQuiz() {
       let score = 0;
-      let answered = 0;
-      quizList.forEach((item, i) => {
-        if (pickedQuiz[i] !== undefined) {
-          answered++;
-          if (pickedQuiz[i] === item.ans) score++;
-        }
-      });
+      const answeredCount = Object.keys(pickedQuiz).length;
+      quizList.forEach((item, i) => { if (pickedQuiz[i] === item.ans) score++; });
       document.getElementById('quizScore').textContent = `${score} / ${quizList.length}`;
 
       const banner = document.getElementById('quizFeedbackBanner');
       if (banner) {
-        if (answered === quizList.length) {
+        if (answeredCount === quizList.length) {
           banner.classList.remove('hidden');
           if (score === quizList.length) {
-            banner.className = 'mb-6 p-4 rounded-2xl border border-[#30D158]/40 bg-[#30D158]/15 text-[#30D158] text-sm font-bold';
-            banner.textContent = `🏆 အထူးကောင်းမွန်ပါသည်! (${score}/${quizList.length}) — Smartphone Tech Master အဆင့် ရရှိပါသည်။`;
+            banner.className = 'mb-6 p-4 rounded-2xl border border-[#30D158]/40 bg-[#30D158]/10 text-[#30D158] text-sm font-semibold';
+            banner.textContent = '🏆 Grade A+ (4/4) — အလွန်ကောင်းမွန်ပါသည်! စမတ်ဖုန်းအခြေခံဗဟုသုတများကို အပြည့်အဝ နားလည်သွားပါပြီ။';
           } else if (score >= 3) {
-            banner.className = 'mb-6 p-4 rounded-2xl border border-[#2997FF]/40 bg-[#2997FF]/15 text-[#2997FF] text-sm font-bold';
-            banner.textContent = `👍 အလွန်ကောင်းပါသည်! (${score}/${quizList.length}) — မှားသွားသောအခန်းကို အောက်ပါ Link မှ ပြန်လေ့လာနိုင်ပါသည်။`;
+            banner.className = 'mb-6 p-4 rounded-2xl border border-[#2997FF]/40 bg-[#2997FF]/10 text-[#2997FF] text-sm font-semibold';
+            banner.textContent = `👍 Grade B (${score}/4) — ကောင်းမွန်ပါသည်! မှားသွားသော အခန်းကို အောက်ပါ Link မှ ပြန်လည်လေ့လာနိုင်ပါသည်။`;
           } else {
-            banner.className = 'mb-6 p-4 rounded-2xl border border-amber-400/40 bg-amber-400/15 text-amber-400 text-sm font-bold';
-            banner.textContent = `📘 ရမှတ် (${score}/${quizList.length}) — သက်ဆိုင်ရာ အခန်းများကို ပြန်လည်လေ့လာပြီး ထပ်မံဖြေဆိုကြည့်ပါ။`;
+            banner.className = 'mb-6 p-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 text-amber-400 text-sm font-semibold';
+            banner.textContent = `📘 Score ${score}/4 — အောက်ပါ Link များမှတစ်ဆင့် သက်ဆိုင်ရာ အခန်းများကို ပြန်လည်ဖတ်ရှုပြီး ထပ်မံဖြေဆိုကြည့်ပါ။`;
           }
         } else {
           banner.classList.add('hidden');
@@ -2245,11 +2248,10 @@
               }).join('')}
             </div>
             ${p !== undefined ? `
-              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <p class="text-[var(--text-secondary)]">${item.exp}</p>
-                ${isWrong ? `<a href="${item.link}" class="font-bold text-[#2997FF] hover:underline shrink-0">${item.linkLabel} &rarr;</a>` : ''}
-              </div>
-            ` : ''}
+              <div class="pt-1 space-y-1">
+                <p class="text-xs text-[var(--text-secondary)]">${item.exp}</p>
+                ${isWrong ? `<a href="${item.ref}" class="inline-block text-xs font-bold text-[#2997FF] hover:underline">&rarr; ${item.refLabel}</a>` : ''}
+              </div>` : ''}
           </div>
         `;
       }).join('');
@@ -2258,7 +2260,7 @@
     window.resetQuiz = function () { pickedQuiz = {}; renderQuiz(); };
     renderQuiz();
 
-    // Full-Screen Presentation Mode
+    // Full-Screen Presentation Mode (15 Slides: Cover + 10 Chapters + Myths + Buying Guide + Live Quiz + Closing)
     const presOverlay = document.getElementById('presOverlay');
     const presStage = document.getElementById('presStage');
     const presTag = document.getElementById('presTag');
@@ -2266,8 +2268,123 @@
     const presProgress = document.getElementById('presProgress');
     const presPrev = document.getElementById('presPrev');
     const presNext = document.getElementById('presNext');
-    const totalPres = modalChapters.length + 2;
+    const totalPres = modalChapters.length + 5;
     let presIdx = 0;
+
+    // Presenter Timer State & Controls
+    let presTimerSec = 0;
+    let presTimerInterval = null;
+    let presTimerRunning = false;
+
+    function updatePresTimerUI() {
+      const disp = document.getElementById('presTimerDisplay');
+      const icon = document.getElementById('presTimerIcon');
+      if (disp) {
+        const mins = String(Math.floor(presTimerSec / 60)).padStart(2, '0');
+        const secs = String(presTimerSec % 60).padStart(2, '0');
+        disp.textContent = `${mins}:${secs}`;
+      }
+      if (icon) icon.textContent = presTimerRunning ? '⏱' : '⏸';
+    }
+    function startPresTimer() {
+      if (presTimerRunning) return;
+      presTimerRunning = true;
+      updatePresTimerUI();
+      presTimerInterval = setInterval(() => {
+        presTimerSec++;
+        updatePresTimerUI();
+      }, 1000);
+    }
+    function pausePresTimer() {
+      presTimerRunning = false;
+      clearInterval(presTimerInterval);
+      presTimerInterval = null;
+      updatePresTimerUI();
+    }
+    window.togglePresTimer = function () {
+      if (presTimerRunning) pausePresTimer();
+      else startPresTimer();
+    };
+    window.resetPresTimer = function () {
+      presTimerSec = 0;
+      updatePresTimerUI();
+    };
+
+    // Presentation Mode Extra Slides State (Myths, Buying Guide, Live Quiz)
+    const presRevealedMyths = {};
+    let presPickedQuiz = {};
+
+    function renderPresMyths() {
+      const grid = document.getElementById('presMythsGrid');
+      if (!grid) return;
+      grid.innerHTML = MYTHS_DATA.map((item, i) => {
+        const open = !!presRevealedMyths[i];
+        return `
+          <button onclick="presToggleMyth(${i})" class="bento-card p-5 text-left space-y-2.5 w-full ${open ? 'border-[#30D158]/50' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${open ? 'bg-[#30D158]/15 text-[#30D158]' : 'bg-amber-400/15 text-amber-400'}">
+                ${open ? '✓ FACT' : '❓ MYTH 0' + (i + 1)}
+              </span>
+              <span class="text-xs text-[var(--text-secondary)]">${open ? 'ပိတ်ရန် −' : 'ဖွင့်ကြည့်ရန် +'}</span>
+            </div>
+            <div class="font-bold text-sm sm:text-base">${item.myth}</div>
+            ${open ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] pt-2 border-t border-[var(--border-hairline)] leading-relaxed">${item.fact}</p>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+    window.presToggleMyth = function (i) {
+      presRevealedMyths[i] = !presRevealedMyths[i];
+      renderPresMyths();
+    };
+
+    window.presPickPersona = function (key) {
+      document.querySelectorAll('[data-pres-persona]').forEach(btn => {
+        const active = btn.dataset.presPersona === key;
+        btn.className = active
+          ? 'px-4 py-2 rounded-full text-xs font-bold bg-[#2997FF] text-white transition'
+          : 'px-4 py-2 rounded-full text-xs font-bold border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] transition';
+      });
+      const panel = document.getElementById('presPersonaPanel');
+      if (!panel) return;
+      panel.innerHTML = PERSONAS[key].map((item, i) => `
+        <div class="bento-card p-6 space-y-2">
+          <div class="text-xs font-bold text-[#30D158]">PRIORITY 0${i + 1}</div>
+          <div class="font-bold text-base">${item.k}</div>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${item.v}</p>
+        </div>
+      `).join('');
+    };
+
+    function renderPresQuiz() {
+      let score = 0;
+      quizList.forEach((item, i) => { if (presPickedQuiz[i] === item.ans) score++; });
+      const scoreEl = document.getElementById('presQuizScore');
+      if (scoreEl) scoreEl.textContent = `${score} / ${quizList.length}`;
+      const grid = document.getElementById('presQuizGrid');
+      if (!grid) return;
+      grid.innerHTML = quizList.map((item, qi) => {
+        const p = presPickedQuiz[qi];
+        return `
+          <div class="bento-card p-5 flex flex-col justify-between gap-3">
+            <p class="text-sm font-semibold">${item.q}</p>
+            <div class="flex flex-wrap gap-2">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'border-[var(--border-hairline)] hover:border-[#2997FF]';
+                if (p !== undefined) {
+                  if (oi === item.ans) cls = 'bg-[#30D158]/20 border-[#30D158] text-[#30D158] font-bold';
+                  else if (oi === p) cls = 'bg-red-500/20 border-red-500 text-red-400';
+                }
+                return `<button onclick="presAnswerQuiz(${qi},${oi})" class="px-3.5 py-2 rounded-xl text-xs border transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${p !== undefined ? `<p class="text-xs text-[var(--text-secondary)] pt-1">${item.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    window.presAnswerQuiz = function (qi, oi) { presPickedQuiz[qi] = oi; renderPresQuiz(); };
+    window.presResetQuiz = function () { presPickedQuiz = {}; renderPresQuiz(); };
 
     // Presentation Mode Interactive Lab State & Handlers
     let presRamLimit = 4;
@@ -2703,6 +2820,58 @@
             <p class="text-sm text-[#30D158] font-semibold pt-2">Hein Htet Aung &nbsp;|&nbsp; XtraSure Authorized Reseller</p>
           </div>
         `;
+      } else if (idx === modalChapters.length + 1) {
+        presTag.textContent = 'MYTHS VS FACTS';
+        presStage.innerHTML = `
+          <div class="pres-animate space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold tracking-widest uppercase text-amber-400">BONUS SLIDE &bull; MYTHS VS FACTS</div>
+                <h2 class="titanium-text text-2xl sm:text-4xl font-extrabold mt-1">လူအများ အထင်မှားတတ်သော အချက် (၄) ချက်</h2>
+              </div>
+              <span class="text-xs text-[var(--text-secondary)]">ကတ်တစ်ခုချင်းစီကို နှိပ်၍ အမှန်တရားဖွင့်ပြပါ</span>
+            </div>
+            <div id="presMythsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        `;
+        renderPresMyths();
+      } else if (idx === modalChapters.length + 2) {
+        presTag.textContent = 'BUYING GUIDE';
+        presStage.innerHTML = `
+          <div class="pres-animate space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold tracking-widest uppercase text-[#2997FF]">SMART BUYING GUIDE</div>
+                <h2 class="titanium-text text-2xl sm:text-4xl font-extrabold mt-1">အသုံးပြုသူအလိုက် ဖုန်းရွေးချယ်နည်း</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button data-pres-persona="gamer" onclick="presPickPersona('gamer')" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2997FF] text-white">🎮 Mobile Gamer</button>
+                <button data-pres-persona="creator" onclick="presPickPersona('creator')" class="px-4 py-2 rounded-full text-xs font-bold border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">🎥 Content Creator</button>
+                <button data-pres-persona="business" onclick="presPickPersona('business')" class="px-4 py-2 rounded-full text-xs font-bold border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">💼 Business / Everyday</button>
+              </div>
+            </div>
+            <div id="presPersonaPanel" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+          </div>
+        `;
+        presPickPersona('gamer');
+      } else if (idx === modalChapters.length + 3) {
+        presTag.textContent = 'LIVE QUIZ';
+        presStage.innerHTML = `
+          <div class="pres-animate space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold tracking-widest uppercase text-[#30D158]">INTERACTIVE KNOWLEDGE CHECK</div>
+                <h2 class="titanium-text text-2xl sm:text-4xl font-extrabold mt-1">ဗဟုသုတ စစ်ဆေးခြင်း (Live Quiz)</h2>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="px-4 py-1.5 rounded-full bg-[#2997FF]/15 text-[#2997FF] text-xs font-bold">Score: <span id="presQuizScore">0 / 4</span></span>
+                <button onclick="presResetQuiz()" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-hairline)] hover:border-[#2997FF]">↺ Reset</button>
+              </div>
+            </div>
+            <div id="presQuizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        `;
+        renderPresQuiz();
       } else if (idx === totalPres - 1) {
         presTag.textContent = 'THANK YOU';
         presStage.innerHTML = `
@@ -2748,9 +2917,11 @@
       presOverlay.classList.add('open');
       presOverlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      startPresTimer();
     };
     function closePres() {
       togglePresGrid(false);
+      pausePresTimer();
       presOverlay.classList.remove('open');
       presOverlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -2769,6 +2940,9 @@
       const slidesMeta = [
         { label: '01 • COVER', title: 'Smartphone General Knowledge' },
         ...modalChapters.map((c, i) => ({ label: `${String(i + 2).padStart(2, '0')} • ${c.badge.split('•')[1]?.trim() || 'CHAPTER'}`, title: c.title })),
+        { label: `${String(modalChapters.length + 2).padStart(2, '0')} • MYTHS`, title: 'Common Myths vs Facts (4 Cards)' },
+        { label: `${String(modalChapters.length + 3).padStart(2, '0')} • GUIDE`, title: 'Smart Buying Guide (Gamer / Creator / Business)' },
+        { label: `${String(modalChapters.length + 4).padStart(2, '0')} • QUIZ`, title: 'Live Knowledge Check Quiz' },
         { label: `${String(totalPres).padStart(2, '0')} • CLOSING`, title: 'Thank You & Q&A' }
       ];
       container.innerHTML = slidesMeta.map((s, i) => `
